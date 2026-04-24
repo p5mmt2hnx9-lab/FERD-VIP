@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="lo">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FERD VIP PANEL V2.1</title>
+    <style>
+        /* CSS ຕົບແຕ່ງໃຫ້ເບິ່ງຄື Hacker Pro */
+        body { background-color: #0a0a0a; color: #ffffff; font-family: 'Courier New', monospace; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+        .container { width: 350px; height: 500px; background: #111; border: 2px solid #ff3e3e; border-radius: 15px; display: flex; flex-direction: column; box-shadow: 0 0 20px rgba(255, 62, 62, 0.4); position: relative; }
+        
+        /* Header */
+        .header { padding: 10px; background: #1a1a1a; border-bottom: 1px solid #333; text-align: center; border-radius: 15px 15px 0 0; }
+        .title { color: #ff3e3e; font-size: 16px; font-weight: bold; letter-spacing: 2px; }
+
+        /* Content Area */
+        .main-content { padding: 20px; flex: 1; overflow-y: auto; }
+        .section-label { color: #ff3e3e; font-size: 12px; margin-bottom: 10px; font-weight: bold; text-transform: uppercase; }
+
+        /* Feature Toggle */
+        .feature-item { background: #1a1a1a; padding: 12px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #222; }
+        .feature-item span { font-size: 13px; font-weight: bold; }
+        input[type="checkbox"] { accent-color: #ff3e3e; width: 18px; height: 18px; cursor: pointer; }
+
+        /* Slider */
+        .slider-box { background: #1a1a1a; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #222; }
+        input[type="range"] { width: 100%; accent-color: #ff3e3e; margin-top: 10px; }
+
+        /* Terminal Console */
+        .terminal { background: #000; border: 1px solid #333; height: 80px; padding: 10px; font-size: 10px; color: #00ff00; overflow-y: auto; border-radius: 5px; margin-top: 10px; }
+
+        /* Start Button */
+        .start-btn { background: #ff3e3e; color: white; border: none; padding: 15px; width: 100%; font-weight: bold; cursor: pointer; border-radius: 0 0 13px 13px; transition: 0.3s; }
+        .start-btn:hover { background: #cc0000; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <div class="title">『 𝐅𝐄𝐑𝐃 𝐕𝐈𝐏 𝐕𝟐.𝟏 』</div>
+    </div>
+
+    <div class="main-content">
+        <div class="section-label">Main Modules</div>
+        <div class="feature-item">
+            <span>MAGNETIC HEAD</span>
+            <input type="checkbox" id="mhead">
+        </div>
+        <div class="feature-item">
+            <span>AIM LOCK 99%</span>
+            <input type="checkbox" id="aimlock">
+        </div>
+
+        <div class="section-label">Sensitivity Control</div>
+        <div class="slider-box">
+            <div style="display: flex; justify-content: space-between; font-size: 11px;">
+                <span>POWER LEVEL</span>
+                <span style="color: #ff3e3e;" id="powerVal">90%</span>
+            </div>
+            <input type="range" min="1" max="100" value="90" oninput="document.getElementById('powerVal').innerText = this.value + '%'">
+        </div>
+
+        <div class="terminal" id="log">
+            > System Ready...<br>
+            > Waiting for injection...
+        </div>
+    </div>
+
+    <button class="start-btn" onclick="runHack()">START INJECTOR</button>
+</div>
+
+<script>
+    function runHack() {
+        const log = document.getElementById('log');
+        const isMHead = document.getElementById('mhead').checked;
+        const isAim = document.getElementById('aimlock').checked;
+
+        log.innerHTML += "<br>> Initializing...";
+        
+        setTimeout(() => {
+            log.innerHTML += "<br>> Bypassing security...";
+            setTimeout(() => {
+                if(isMHead) log.innerHTML += "<br>> <span style='color:cyan'>[+] Magnetic Head Active</span>";
+                if(isAim) log.innerHTML += "<br>> <span style='color:cyan'>[+] Aim Lock Active</span>";
+                log.innerHTML += "<br>> <span style='color:yellow'>[!] Status: SUCCESS!</span>";
+                log.scrollTo(0, log.scrollHeight);
+            }, 1000);
+        }, 800);
+    }
+</script>
+
+</body>
+</html>
